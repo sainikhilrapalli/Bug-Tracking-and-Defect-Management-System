@@ -1,0 +1,564 @@
+# BUILD A COMPLETE AI-POWERED INTELLIGENT BUG TRACKING WEBSITE WITH DATABASE
+
+## Project Title
+AI-Powered Intelligent Bug Tracking and Automated Bug Reporting System Using NLP, Deep Learning and Knowledge Management.
+
+## 1. Project Requirements
+
+Build a complete, professional, responsive, full-stack web application with a properly connected database.
+
+The application should combine the concepts of these three research papers:
+
+1. Bug Tracking System – 2024.
+2. The Evolution of Bug Tracking Systems: A Review of Advancements in Software Quality – 2025.
+3. Integrating AI and Knowledge Systems to Automate Bug Reporting in Software Testing – 2026.
+
+The website must not be just a UI design or static prototype. Every major feature must work with real database operations, including Create, Read, Update and Delete (CRUD).
+
+## 2. Technology Stack
+
+Use the following technologies:
+
+Frontend:
+- React.js
+- Tailwind CSS
+- HTML5
+- JavaScript
+- Chart.js or Recharts
+
+Backend:
+- Python
+- FastAPI
+- REST APIs
+
+Database:
+- PostgreSQL
+
+AI and Machine Learning:
+- Python
+- Scikit-learn
+- NLP
+- TensorFlow or PyTorch
+- Bi-LSTM with Attention (where training data is available)
+- TF-IDF and Cosine Similarity for duplicate detection
+
+Additional:
+- SQLAlchemy ORM
+- JWT Authentication
+- Password hashing
+- Git integration (optional)
+
+## 3. Website Design
+
+Create a modern SaaS-style dashboard with:
+- Professional sidebar navigation.
+- Clean top navigation bar.
+- Responsive layouts.
+- Light and dark modes.
+- Modern cards and tables.
+- Search and filter functionality.
+- Interactive graphs and charts.
+- Professional icons.
+- Loading indicators and error notifications.
+
+Use a professional color scheme with dark blue, white and light grey.
+
+## 4. User Roles
+
+Implement four roles:
+
+1. Admin
+2. Developer
+3. Tester
+4. Project Manager
+
+Each role should have its own dashboard and permissions.
+
+### Admin
+- View all users.
+- Create, edit and deactivate users.
+- Manage projects.
+- View all bugs.
+- Manage developer assignments.
+- View analytics.
+- Manage system settings.
+
+### Tester
+- Submit new bug reports.
+- Upload screenshots.
+- View submitted bugs.
+- Track bug status.
+- View duplicate bug warnings.
+
+### Developer
+- View assigned bugs.
+- Update bug status.
+- Add comments.
+- Submit resolution details.
+- View bug history.
+
+### Project Manager
+- Monitor project progress.
+- View bug statistics.
+- Monitor developer workload.
+- Assign and prioritize bugs.
+- Generate reports.
+
+## 5. Main Website Pages
+
+Create the following pages:
+
+### Page 1: Login and Registration
+- Login form.
+- Registration form.
+- Forgot password.
+- Role-based authentication.
+- Secure password storage.
+
+### Page 2: Main Dashboard
+
+Display:
+- Total Bugs.
+- Open Bugs.
+- Closed Bugs.
+- Critical Bugs.
+- High Priority Bugs.
+- Pending Bugs.
+- Assigned Bugs.
+- Resolved Bugs.
+
+Include:
+- Bug severity pie chart.
+- Monthly bug report graph.
+- Bug status distribution.
+- Developer performance graph.
+- Recent bug reports.
+- Recent activities.
+
+All statistics must come from the database.
+
+### Page 3: Bug Reporting
+
+Create a bug submission form containing:
+
+- Bug Title.
+- Bug Description.
+- Project Name.
+- Bug Category.
+- Severity.
+- Priority.
+- Operating System.
+- Browser.
+- Steps to Reproduce.
+- Expected Result.
+- Actual Result.
+- Screenshot Upload.
+- Error Logs.
+- Reporter Name.
+
+After submission:
+- Save the report in PostgreSQL.
+- Generate a unique bug ID.
+- Analyze the description using NLP.
+- Check for similar existing bug reports.
+- Predict bug severity and category when the AI model is available.
+- Recommend a responsible developer.
+- Display the analysis results.
+
+### Page 4: Bug Management
+
+Display all bug reports in a searchable table.
+
+Columns:
+- Bug ID.
+- Bug Title.
+- Project.
+- Category.
+- Severity.
+- Priority.
+- Assigned Developer.
+- Status.
+- Reported Date.
+- Actions.
+
+Provide:
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- View details.
+- Edit bug.
+- Delete bug with confirmation.
+- Change status.
+- Assign developer.
+
+### Page 5: AI Bug Analysis
+
+Create an AI-powered analysis page.
+
+Features:
+
+1. Bug description analysis.
+2. Automatic bug category prediction.
+3. Severity prediction.
+4. Priority recommendation.
+5. Duplicate bug detection.
+6. Developer recommendation.
+7. Important keyword extraction.
+8. Similar historical bug recommendations.
+
+Show AI results with confidence scores.
+
+Do not display fabricated AI predictions. If a trained model is unavailable, clearly show that the system is using a baseline algorithm or demo mode.
+
+### Page 6: Duplicate Bug Detection
+
+- Compare newly submitted bug reports with existing database records.
+- Use TF-IDF and cosine similarity as an initial implementation.
+- Display similar bug IDs.
+- Display similarity percentages.
+- Allow testers to mark a report as duplicate.
+- Link duplicate reports to the original bug.
+
+### Page 7: Developer Management
+
+Display:
+- Developer Name.
+- Email.
+- Expertise.
+- Assigned Bugs.
+- Resolved Bugs.
+- Pending Bugs.
+- Average Resolution Time.
+
+Recommend developers based on expertise, previous bug history and workload.
+
+### Page 8: Knowledge Management
+
+Create a knowledge repository containing:
+- Previous bug reports.
+- Bug descriptions.
+- Root causes.
+- Solutions.
+- Resolution steps.
+- Related bugs.
+- Developer notes.
+
+Allow users to search and reuse previous solutions.
+
+### Page 9: Bug Analytics
+
+Create interactive visualizations for:
+- Total bugs by month.
+- Bugs by severity.
+- Bugs by category.
+- Bugs by project.
+- Bugs by developer.
+- Resolved versus unresolved bugs.
+- Average bug resolution time.
+- Duplicate bug percentage.
+
+Add date filters and downloadable reports.
+
+### Page 10: Project Management
+
+Allow administrators and project managers to:
+- Create projects.
+- Update project details.
+- Add team members.
+- Monitor project bugs.
+- Track project progress.
+- View project-specific analytics.
+
+### Page 11: Notifications
+
+Implement notifications for:
+- New bug submissions.
+- Bug assignments.
+- Severity changes.
+- Status updates.
+- New comments.
+- Bug resolution.
+
+## 6. PostgreSQL Database Design
+
+Create a properly normalized relational database.
+
+Implement the following tables:
+
+### users
+- id (Primary Key)
+- name
+- email (Unique)
+- password_hash
+- role
+- expertise
+- created_at
+- is_active
+
+### projects
+- id (Primary Key)
+- project_name
+- description
+- start_date
+- end_date
+- project_status
+- created_by
+
+### bugs
+- id (Primary Key)
+- bug_code (Unique)
+- title
+- description
+- category
+- severity
+- priority
+- status
+- operating_system
+- browser
+- steps_to_reproduce
+- expected_result
+- actual_result
+- screenshot_path
+- error_log
+- reporter_id (Foreign Key)
+- project_id (Foreign Key)
+- assigned_developer_id (Foreign Key)
+- created_at
+- updated_at
+- resolved_at
+
+### bug_comments
+- id (Primary Key)
+- bug_id (Foreign Key)
+- user_id (Foreign Key)
+- comment
+- created_at
+
+### bug_attachments
+- id (Primary Key)
+- bug_id (Foreign Key)
+- file_name
+- file_path
+- file_type
+- uploaded_at
+
+### bug_duplicates
+- id (Primary Key)
+- original_bug_id (Foreign Key)
+- duplicate_bug_id (Foreign Key)
+- similarity_score
+- created_at
+
+### bug_predictions
+- id (Primary Key)
+- bug_id (Foreign Key)
+- predicted_category
+- predicted_severity
+- predicted_priority
+- recommended_developer_id
+- confidence_score
+- model_version
+- created_at
+
+### knowledge_base
+- id (Primary Key)
+- bug_id (Foreign Key, nullable)
+- title
+- problem_description
+- root_cause
+- solution
+- keywords
+- created_by
+- created_at
+
+### notifications
+- id (Primary Key)
+- user_id (Foreign Key)
+- message
+- notification_type
+- is_read
+- created_at
+
+### bug_history
+- id (Primary Key)
+- bug_id (Foreign Key)
+- changed_by
+- old_status
+- new_status
+- change_description
+- changed_at
+
+Create appropriate foreign keys, indexes, constraints and relationships.
+
+Use database migrations to manage schema changes.
+
+## 7. Bug Lifecycle
+
+Implement the complete bug lifecycle:
+
+New → Open → Assigned → In Progress → Fixed → Pending Retest → Verified → Closed.
+
+Additional statuses:
+- Reopened
+- Duplicate
+- Rejected
+- Deferred
+
+Every status change must be saved in the bug_history table.
+
+## 8. Backend API Development
+
+Create REST API endpoints for:
+
+Authentication:
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/me
+
+Users:
+- GET /api/users
+- POST /api/users
+- PUT /api/users/{id}
+- DELETE /api/users/{id}
+
+Projects:
+- GET /api/projects
+- POST /api/projects
+- PUT /api/projects/{id}
+- DELETE /api/projects/{id}
+
+Bugs:
+- GET /api/bugs
+- POST /api/bugs
+- GET /api/bugs/{id}
+- PUT /api/bugs/{id}
+- DELETE /api/bugs/{id}
+- PATCH /api/bugs/{id}/status
+- PATCH /api/bugs/{id}/assign
+
+AI:
+- POST /api/ai/analyze
+- POST /api/ai/classify
+- POST /api/ai/detect-duplicates
+- POST /api/ai/predict-severity
+- POST /api/ai/recommend-developer
+
+Knowledge Management:
+- GET /api/knowledge
+- POST /api/knowledge
+- GET /api/knowledge/search
+
+Analytics:
+- GET /api/analytics/dashboard
+- GET /api/analytics/severity
+- GET /api/analytics/monthly
+- GET /api/analytics/developers
+
+Also implement comments, attachments, notifications and bug history APIs.
+
+## 9. AI Model Integration
+
+Implement the following AI pipeline:
+
+Input Bug Description
+↓
+Text Preprocessing
+↓
+NLP Feature Extraction
+↓
+Duplicate Detection
+↓
+Bug Classification
+↓
+Severity Prediction
+↓
+Priority Recommendation
+↓
+Developer Recommendation
+↓
+Structured Bug Report
+
+Use the Bi-LSTM with Attention architecture as the preferred deep learning approach when an appropriate labeled dataset is available.
+
+Compare its performance with CNN, LSTM and GRU if sufficient data and resources are available.
+
+Evaluate:
+- Accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- Confusion matrix.
+
+Keep AI predictions separate from user-confirmed values.
+
+## 10. Security and Validation
+
+Implement:
+- JWT authentication.
+- Password hashing.
+- Role-based authorization.
+- Input validation.
+- SQL injection protection.
+- Secure file uploads.
+- API error handling.
+- Database backup guidance.
+- Environment variables for credentials.
+- Audit history.
+
+## 11. Important Functional Requirements
+
+1. Every form must save information to PostgreSQL.
+2. All dashboard statistics must be fetched from the database.
+3. Refreshing the website must not delete or reset records.
+4. Users must only access features permitted by their roles.
+5. Search and filters must work with real database records.
+6. Bug assignments must update the database.
+7. Bug status changes must be recorded in history.
+8. Uploaded screenshots must be stored securely.
+9. AI analysis must be connected to backend APIs.
+10. Duplicate detection must compare against existing database records.
+11. All pages must be responsive.
+12. Provide proper success and error messages.
+
+## 12. Development and Delivery Requirements
+
+Build the application step by step.
+
+First create:
+1. Complete project folder structure.
+2. PostgreSQL database and schema.
+3. SQLAlchemy models.
+4. Authentication system.
+5. Backend APIs.
+6. React frontend.
+7. Database integration.
+8. AI integration.
+9. Analytics dashboard.
+10. Testing and deployment instructions.
+
+Provide:
+- Complete frontend source code.
+- Complete backend source code.
+- Database schema and migrations.
+- requirements.txt.
+- package.json.
+- .env.example.
+- README.md.
+- Database setup instructions.
+- API documentation.
+- Sample seed data.
+- Instructions to run the application locally.
+
+Use realistic sample data for demonstration, but clearly distinguish it from actual research data and model evaluation results.
+
+## FINAL INSTRUCTION
+
+Do not create only a static website or frontend prototype.
+
+Build a fully functional, database-connected Intelligent Bug Tracking System with working authentication, CRUD operations, AI integration, bug management, knowledge management and analytics.
+
+Ensure that the entire application runs locally and that the frontend, backend and PostgreSQL database communicate correctly.
+
+Start by building the database schema and backend architecture, then implement the frontend and connect every feature to the database.no
+i 
